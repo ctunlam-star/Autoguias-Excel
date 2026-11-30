@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Prof. Raúl Gómez"><meta name="copyright" content="© 2026 Prof. Raúl Gómez · Material didáctico">
+<title>SUMAR.SI.CONJUNTO · Autoguía Excel Nivel II</title>
+<style>
+:root{--green:#08664c;--dark:#103a2e;--ink:#1b3430;--muted:#536e66;--line:#d8e8df;--paper:#fff;--bg:#f3f7f5}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.57 system-ui,-apple-system,"Segoe UI",sans-serif}
+button,select,input{font:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #eabb48;outline-offset:2px}
+.shell{max-width:1120px;margin:auto;padding:20px}.hero{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;background:linear-gradient(110deg,#11362d,#087c58);border-radius:19px;padding:28px;color:#fff}
+.eyebrow{font-weight:800;text-transform:uppercase;color:#c2f0d9;font-size:12px;letter-spacing:.1em}.hero h1{font-size:clamp(26px,3.4vw,40px);margin:6px 0}.hero p{margin:0}
+.author{text-align:center;border:1px solid #7cbca2;background:#0c7858;padding:13px 19px;border-radius:12px;min-width:188px;font-size:13px}.author strong{display:block;font-size:15px}
+.progress{display:flex;gap:6px;margin:22px 0}.progress button{border:0;height:9px;flex:1;background:#d9e7de;border-radius:10px;padding:0}.progress button.done{background:#0a986e}
+.layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:18px}.side,.card{background:var(--paper);border:1px solid var(--line);border-radius:17px}.side{padding:12px;align-self:start}.side button{display:block;width:100%;text-align:left;padding:11px;background:transparent;border:0;border-radius:9px;color:#385a4e;font-size:13px}.side button.active{background:#e4f5ec;color:#086147;font-weight:800}
+.card{padding:clamp(19px,4vw,38px);min-height:500px}.card h2{font-size:clamp(23px,3vw,34px);line-height:1.2;margin:10px 0 16px}.card p{line-height:1.75}.kicker{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--green)}
+.formula{font:clamp(14px,2vw,19px)/1.7 Consolas,monospace;background:#112b3b;color:#d7fff0;border-radius:11px;padding:18px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;margin:16px 0}
+.note{background:#e9f6ee;border-left:5px solid #0a9169;border-radius:10px;padding:15px 18px;margin:17px 0}.warn{background:#fff4df;border-left-color:#de9a25}.muted{color:var(--muted)}
+.sheet{overflow:auto;margin:20px 0}.sheet table{border-collapse:collapse;width:100%;min-width:450px;font-size:14px}.sheet td,.sheet th{border:1px solid #cadbd0;padding:8px 10px;text-align:left}.sheet thead th{background:#e5f3eb}.sheet .highlight{background:#d5f4df;font-weight:700}.sheet .miss{color:#8a9e97}
+.sheet caption{text-align:left;font-size:13px;color:var(--muted);margin-bottom:8px}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:end}.selectbox{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:700}.selectbox select{min-width:135px;padding:9px;border:1px solid #b9d4c6;border-radius:9px;background:#fff}
+.result{background:#eef8f2;border-radius:13px;padding:16px;margin-top:15px}.result strong{font-size:25px;color:var(--green)}.btn{padding:11px 17px;border-radius:10px;background:#fff;border:1px solid #b7d3c5;color:#075b43;font-weight:700}.btn.primary{background:#087354;color:#fff;border-color:#087354}.btn:disabled{opacity:.45;cursor:default}
+.footnav{margin-top:28px;display:flex;justify-content:space-between;gap:12px}.quizitem{padding:15px;background:#f6faf7;border:1px solid var(--line);border-radius:12px;margin:12px 0}.quizitem label{display:block;margin:9px 0;cursor:pointer}.quizitem input{margin-right:8px}
+.arggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:16px 0}.arg{padding:14px;border:1px solid var(--line);background:#f8fcf9;border-radius:11px}.arg strong{display:block;color:var(--green);font-size:14px}.arg span{font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.side{display:flex;overflow:auto;gap:7px}.side button{min-width:150px}.shell{padding:10px}.hero{padding:20px}}
+</style></head><body>
+<div class="shell"><header class="hero"><div><div class="eyebrow">Excel · Nivel II · Autoguía interactiva</div><h1>SUMAR.SI.CONJUNTO</h1><p>Sumá importes cuando se cumplen varias condiciones</p></div><div class="author"><strong>Prof. Raúl Gómez</strong>Material didáctico</div></header>
+<div id="progress" class="progress" aria-label="Progreso de la autoguía"></div>
+<div class="layout"><nav class="side" id="nav" aria-label="Pantallas"></nav><main class="card" id="card"></main></div>
+<footer>© 2026 Prof. Raúl Gómez · Material didáctico · Excel Nivel II</footer></div>
+<script>
+"use strict";
+const cfg={"data":[["Cuaderno","Norte","Ana",12000],["Lápiz","Sur","Luis",3500],["Cuaderno","Sur","Ana",8000],["Carpeta","Norte","Luis",7000],["Cuaderno","Norte","Luis",5000],["Lápiz","Norte","Ana",2500],["Carpeta","Sur","Ana",9000],["Cuaderno","Norte","Ana",6000],["Lápiz","Sur","Ana",4500],["Carpeta","Norte","Ana",11000],["Cuaderno","Sur","Luis",10000],["Lápiz","Norte","Luis",3000]],"q":[{"t":"¿Cuál es el primer argumento de SUMAR.SI.CONJUNTO?","a":["El rango de importes que se van a sumar","El primer criterio","El título de la tabla"],"correct":0,"why":"Primero se indica el rango_suma: los valores que queremos sumar."},{"t":"¿Cuánto suman los cuadernos vendidos en la zona Norte?","a":["$17.000","$23.000","$31.000"],"correct":1,"why":"Las tres ventas coincidentes son $12.000, $5.000 y $6.000: total $23.000."},{"t":"¿Cuál fórmula utiliza correctamente dos criterios?","a":["=SUMAR.SI.CONJUNTO(D2:D13;A2:A13;\"Cuaderno\";B2:B13;\"Norte\")","=SUMAR.SI.CONJUNTO(A2:A13;D2:D13;\"Cuaderno\";B2:B13;\"Norte\")","=SUMAR.SI.CONJUNTO(D2:D13;\"Cuaderno\";\"Norte\")"],"correct":0,"why":"Primero va el rango de suma, después cada rango de criterios seguido de su condición."},{"t":"¿Qué pasa si una fila cumple solamente uno de los dos criterios?","a":["Se suma la mitad","Se suma igual","No se incluye en el total"],"correct":2,"why":"Con varios criterios, SUMAR.SI.CONJUNTO suma únicamente las filas que cumplen todos."}]};
+const titles=["Una pregunta cotidiana","Conozcamos los datos","Una suma con condiciones","Los argumentos","La fórmula paso a paso","Experimentá con filtros","Criterios y errores frecuentes","Desafío final"];
+let page=0, quizAnswers={}, product="Cuaderno",zone="Norte", quizGraded=false;
+const money=n=>new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:0}).format(n);
+const safe=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function sum(p,z){return cfg.data.filter(r=>r[0]===p&&r[1]===z).reduce((a,r)=>a+r[3],0)}
+function formula(p,z){return '=SUMAR.SI.CONJUNTO(D2:D13;A2:A13;"'+p+'";B2:B13;"'+z+'")'}
+function table(filter=false,p=product,z=zone){
+return '<div class="sheet"><table><caption>Datos de ejemplo · Filas 1 a 13 de Excel · Importes ficticios</caption><thead><tr><th>Fila</th><th>A · Producto</th><th>B · Zona</th><th>C · Vendedor</th><th>D · Importe</th></tr></thead><tbody>'+cfg.data.map((r,i)=>{let hit=r[0]===p&&r[1]===z;return '<tr class="'+(filter?(hit?'highlight':'miss'):'')+'"><td>'+(i+2)+'</td>'+r.map((v,j)=>'<td>'+safe(j===3?money(v):v)+'</td>').join('')+'</tr>'}).join('')+'</tbody></table></div>'}
+function notes(html,warning=false){return '<div class="note'+(warning?' warn':'')+'">'+html+'</div>'}
+function show(){
+document.getElementById("nav").innerHTML=titles.map((t,i)=>'<button type="button" class="'+(page===i?'active':'')+'" data-page="'+i+'">'+(i+1)+'. '+safe(t)+'</button>').join('');
+document.getElementById("progress").innerHTML=titles.map((t,i)=>'<button type="button" class="'+(i<=page?'done':'')+'" data-page="'+i+'" aria-label="Ir a pantalla '+(i+1)+'"></button>').join('');
+let h='<div class="kicker">Pantalla '+(page+1)+' de 8</div><h2>'+safe(titles[page])+'</h2>';
+switch(page){
+case 0:
+h+='<p>Imaginá que tenés un registro de ventas. Querés saber <strong>cuánto dinero se vendió en cuadernos de la zona Norte</strong>. No alcanza con sumar todo: necesitamos elegir solamente las filas que cumplan las dos condiciones.</p>';
+h+=notes('<strong>Nuestro objetivo:</strong> sumar los importes cuando el producto sea <strong>Cuaderno</strong> Y la zona sea <strong>Norte</strong>.');
+h+='<p>Primero vamos a descubrir el problema con una tabla. Después aprenderemos la función que lo resuelve.</p>';break;
+case 1:
+h+='<p>La tabla tiene 12 ventas. Cada fila representa una operación. La columna D contiene los importes que queremos sumar; las columnas A y B permiten identificar producto y zona.</p>'+table(false);
+h+=notes('No vamos a sumar la columna C, porque contiene nombres. Tampoco todas las ventas de la columna D: solo las que cumplan las condiciones.');break;
+case 2:
+h+='<p>Para sumar solamente las ventas de cuadernos de la zona Norte, revisamos ambas columnas en cada fila. Una venta entra en el total únicamente cuando <strong>las dos condiciones se cumplen al mismo tiempo</strong>.</p>'+table(true,"Cuaderno","Norte");
+h+='<div class="result">Total de las filas destacadas: <strong>'+money(sum("Cuaderno","Norte"))+'</strong></div>';
+h+=notes('En este ejemplo se suman '+cfg.data.filter(r=>r[0]==="Cuaderno"&&r[1]==="Norte").map(r=>money(r[3])).join(' + ')+'.');break;
+case 3:
+h+='<p>La función <strong>SUMAR.SI.CONJUNTO</strong> suma valores cuyos registros cumplen todos los criterios indicados. Está disponible en Excel para la Web.</p>';
+h+='<div class="formula">=SUMAR.SI.CONJUNTO(rango_suma;rango_criterios1;criterio1;rango_criterios2;criterio2)</div>';
+h+='<div class="arggrid"><div class="arg"><strong>rango_suma</strong><span>D2:D13: los importes que se sumarán.</span></div><div class="arg"><strong>rango_criterios1</strong><span>A2:A13: la columna donde se evalúa el producto.</span></div><div class="arg"><strong>criterio1</strong><span>"Cuaderno": el producto que buscamos.</span></div><div class="arg"><strong>rango_criterios2</strong><span>B2:B13: la columna donde se evalúa la zona.</span></div><div class="arg"><strong>criterio2</strong><span>"Norte": la zona que buscamos.</span></div></div>';
+h+=notes('El primer argumento es siempre el <strong>rango que se va a sumar</strong>. Después van pares de rango y criterio. Puede agregarse más de un par.');break;
+case 4:
+h+='<p>Con los datos de nuestra tabla, la fórmula completa queda así:</p><div class="formula">'+safe(formula("Cuaderno","Norte"))+'</div>';
+h+='<p><strong>¿Cómo la interpretamos?</strong> Sumá los importes de D2:D13, pero solo cuando, en la misma fila, A sea "Cuaderno" y B sea "Norte".</p>';
+h+=table(true,"Cuaderno","Norte");
+h+='<div class="result">Resultado esperado: <strong>'+money(sum("Cuaderno","Norte"))+'</strong></div>';
+h+=notes('Los textos usados como criterios directos van entre comillas. Los argumentos están separados por punto y coma, según la configuración regional de Excel en español.');break;
+case 5:
+h+='<p>Cambiá <strong>Producto</strong> y <strong>Zona</strong>. El simulador destaca solo las filas que cumplen ambas condiciones y recalcula el total. Compará el resultado con la fórmula que genera.</p>';
+h+='<div class="row"><label class="selectbox">Producto<select id="product">'+["Cuaderno","Lápiz","Carpeta"].map(v=>'<option '+(product===v?'selected':'')+'>'+v+'</option>').join('')+'</select></label><label class="selectbox">Zona<select id="zone">'+["Norte","Sur"].map(v=>'<option '+(zone===v?'selected':'')+'>'+v+'</option>').join('')+'</select></label></div>';
+h+='<div class="formula">'+safe(formula(product,zone))+'</div>'+table(true,product,zone);
+h+='<div class="result">Total de la selección: <strong>'+money(sum(product,zone))+'</strong></div>';break;
+case 6:
+h+='<p>Los criterios también pueden estar escritos en celdas. Por ejemplo, si <strong>G2</strong> contiene Cuaderno y <strong>H2</strong> contiene Norte, podemos usar sus referencias en lugar de escribir los textos entre comillas.</p>';
+h+='<div class="formula">=SUMAR.SI.CONJUNTO(D2:D13;A2:A13;G2;B2:B13;H2)</div>';
+h+=notes('Si cambiás los valores de G2 u H2, Excel recalcula el resultado sin modificar la fórmula.');
+h+='<h3>Errores que debemos evitar</h3><p><strong>1.</strong> Intercambiar el rango de suma con el de criterios.<br><strong>2.</strong> Utilizar rangos con distinto tamaño: D2:D13 y A2:A10 no tienen la misma cantidad de filas.<br><strong>3.</strong> Olvidar que una fila debe cumplir <strong>todos</strong> los criterios.<br><strong>4.</strong> Escribir textos directos sin comillas, por ejemplo, Norte en lugar de "Norte".</p>';
+h+=notes('Al copiar la fórmula a otras celdas, analizá en qué dirección la vas a copiar antes de decidir si hace falta fijar filas, columnas o ambas.',true);break;
+case 7:
+h+='<p>Respondé las cuatro preguntas. Podés volver a las pantallas anteriores para revisar los conceptos y después corregir tu trabajo.</p>';
+h+=cfg.q.map((q,i)=>'<div class="quizitem"><strong>'+(i+1)+'. '+safe(q.t)+'</strong>'+q.a.map((a,j)=>'<label><input type="radio" name="q'+i+'" value="'+j+'" '+(quizAnswers[i]===j?'checked':'')+'>'+safe(a)+'</label>').join('')+'</div>').join('');
+h+='<button type="button" class="btn primary" id="grade">Corregir respuestas</button><div id="feedback" role="status"></div>';break;
+}
+h+='<div class="footnav"><button type="button" class="btn" id="back" '+(page===0?'disabled':'')+'>← Anterior</button><button type="button" class="btn primary" id="next">'+(page===7?'Volver al inicio ↺':'Continuar →')+'</button></div>';
+document.getElementById("card").innerHTML=h;
+document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>go(Number(b.dataset.page))));
+document.getElementById("back").onclick=()=>go(page-1);document.getElementById("next").onclick=()=>go(page===7?0:page+1);
+if(page===5){document.getElementById("product").onchange=e=>{product=e.target.value;show()};document.getElementById("zone").onchange=e=>{zone=e.target.value;show()}}
+if(page===7){document.querySelectorAll(".quizitem input").forEach(x=>x.onchange=e=>{quizAnswers[Number(e.target.name.substring(1))]=Number(e.target.value);quizGraded=false;document.getElementById("feedback").innerHTML=""});
+document.getElementById("grade").onclick=()=>{const n=cfg.q.filter((q,i)=>quizAnswers[i]===q.correct).length;document.getElementById("feedback").innerHTML='<div class="note"><strong>Resultado: '+n+' de '+cfg.q.length+'</strong><p>'+cfg.q.map((q,i)=>(i+1)+'. '+(quizAnswers[i]===q.correct?'Correcto':'Para revisar')+'. '+safe(q.why)).join('<br>')+'</p></div>';};}
+}
+function go(n){page=Math.max(0,Math.min(7,n));show();window.scrollTo({top:0,behavior:"smooth"})}
+show();
+</script></body></html>
